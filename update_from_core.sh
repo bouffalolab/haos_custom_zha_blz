@@ -22,6 +22,11 @@ BLZ_RELEASE_REVISION="${BLZ_RELEASE_REVISION:-1}"
 # Library refs the generated manifest pins (branch, tag or commit)
 ZHA_REF="${ZHA_REF:-feat/blz-2.4.3}"
 ZIGPY_BLZ_REF="${ZIGPY_BLZ_REF:-main}"
+# zigpy version the zha ref pins. It goes last in requirements: HA installs each requirement with
+# --upgrade, so zigpy-blz (zigpy>=0.60.2) would otherwise pull the newest zigpy and break zha.
+ZIGPY_PIN="${ZIGPY_PIN:-$(curl -fsSL "https://raw.githubusercontent.com/bouffalolab/zha/$ZHA_REF/pyproject.toml" \
+    | grep -oP '"zigpy==\K[^"]+' | head -1)}"
+[ -n "$ZIGPY_PIN" ] || { echo "Could not read the zigpy pin of zha $ZHA_REF; set ZIGPY_PIN" >&2; exit 1; }
 
 if [ $# -lt 1 ]; then
     echo "Usage: $0 /path/to/ha-core [tag-or-ref]"
@@ -94,7 +99,7 @@ if 'zigpy_blz' not in content:
 # 3. Replace requirements line
 content = re.sub(
     r'\"requirements\": \[.*?\]',
-    '\"requirements\": [\n    \"zha @ git+https://github.com/bouffalolab/zha.git@' + sys.argv[4] + '\",\n    \"zigpy-blz @ git+https://github.com/bouffalolab/zigpy-blz.git@' + sys.argv[5] + '\"\n  ]',
+    '\"requirements\": [\n    \"zha @ git+https://github.com/bouffalolab/zha.git@' + sys.argv[4] + '\",\n    \"zigpy-blz @ git+https://github.com/bouffalolab/zigpy-blz.git@' + sys.argv[5] + '\",\n    \"zigpy==' + sys.argv[6] + '\"\n  ]',
     content,
     flags=re.DOTALL,
 )
@@ -124,7 +129,7 @@ else:
         content,
     )
 with open(sys.argv[1], 'w') as f: f.write(content)
-" "$ZHA_DIR/manifest.json" "$BLZ_VERSION" "$HA_VERSION" "$ZHA_REF" "$ZIGPY_BLZ_REF"
+" "$ZHA_DIR/manifest.json" "$BLZ_VERSION" "$HA_VERSION" "$ZHA_REF" "$ZIGPY_BLZ_REF" "$ZIGPY_PIN"
 echo "  Done."
 
 # Step 3: Patch radio_manager.py - add RadioType.blz to RECOMMENDED_RADIOS

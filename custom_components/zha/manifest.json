@@ -29,9 +29,10 @@
   ],
   "requirements": [
     "zha @ git+https://github.com/bouffalolab/zha.git@feat/blz-2.4.3",
-    "zigpy-blz @ git+https://github.com/bouffalolab/zigpy-blz.git@1e8f357e12fb3ae65b28ed79c3c8e0ebad1657a5"
+    "zigpy-blz @ git+https://github.com/bouffalolab/zigpy-blz.git@1e8f357e12fb3ae65b28ed79c3c8e0ebad1657a5",
+    "zigpy==2.4.1"
   ],
-  "version": "2026.11.2-blz.20261120.1",
+  "version": "2026.11.2-blz.20261130.1",
   "usb": [
     {
       "description": "*2652*",
