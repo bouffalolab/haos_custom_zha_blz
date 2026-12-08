@@ -5,7 +5,7 @@
   "categories": ["hubs_protocols.wireless_protocols"],
   "codeowners": ["@dmulcahey", "@adminiuga", "@puddly", "@TheJulianJES"],
   "config_flow": true,
-  "homeassistant": "2026.11.0",
+  "homeassistant": "2026.12.0",
   "connectivity": ["zigbee"],
   "dependencies": ["file_upload", "homeassistant_hardware", "usb"],
   "documentation": "https://www.home-assistant.io/integrations/zha",
@@ -28,11 +28,11 @@
     "zigpy_blz"
   ],
   "requirements": [
-    "zha @ git+https://github.com/bouffalolab/zha.git@feat/blz-2.4.3",
+    "zha @ git+https://github.com/bouffalolab/zha.git@feat/blz-2.5.2",
     "zigpy-blz @ git+https://github.com/bouffalolab/zigpy-blz.git@1e8f357e12fb3ae65b28ed79c3c8e0ebad1657a5",
-    "zigpy==2.4.1"
+    "zigpy==2.5.2"
   ],
-  "version": "2026.11.2-blz.20261130.1",
+  "version": "2026.12.1-blz.20261208.1",
   "usb": [
     {
       "description": "*2652*",
@@ -123,6 +123,12 @@
       "known_devices": ["sonoff zigbee dongle lite mg21"],
       "pid": "EA60",
       "vid": "10C4"
+    },
+    {
+      "description": "*sonoff*max*cc2674p10*",
+      "known_devices": ["SONOFF Dongle Max CC2674P10"],
+      "pid": "4001",
+      "vid": "303A"
     }
   ],
   "zeroconf": [
